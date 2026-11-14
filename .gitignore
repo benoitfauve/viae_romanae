@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+data/
+out/*
+!out/poster.jpg
+!out/square.jpg
+!out/square_alt.jpg
+!out/vintage_atlas.jpg
+*.png
+.DS_Store
