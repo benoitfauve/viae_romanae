@@ -1,0 +1,17 @@
+[project]
+name = "viae-romanae"
+version = "0.1.0"
+description = "The Roman road network as a lit relief map, rendered in Python"
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas",
+    "numpy",
+    "pillow",
+    "pyproj",
+    "rasterio",
+    "requests",
+    "scipy",
+]
+
+[tool.uv]
+package = false
