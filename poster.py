@@ -77,6 +77,13 @@ def dusk_surface():
     return np.clip(col * r.spotlight(r.h, r.w, 0.30, 0.25, 0.45)[..., None], 0, 1)
 
 
+def electric_glow():
+    """Road light, 0 to 1: the lines, their halo, and more where roads meet."""
+    lights = np.log1p(r.count)
+    halo = lights + 1.2 * ndi.gaussian_filter(lights, 1.5) + ndi.gaussian_filter(lights, 5) + 0.8 * ndi.gaussian_filter(lights, 14)
+    return 1 - np.exp(-2.0 * halo)
+
+
 def electric_surface():
     # neon rose in the north-west to cyan in the south-east, on near-black violet land
     land_stops = [(0, (0.12, 0.09, 0.17)), (900, (0.16, 0.15, 0.30)), (2200, (0.24, 0.30, 0.52)), (3800, (0.40, 0.48, 0.70))]
@@ -85,9 +92,7 @@ def electric_surface():
     yy, xx = np.mgrid[0 : r.h, 0 : r.w].astype(np.float32)
     mix = np.clip(0.55 * xx / r.w + 0.45 * yy / r.h, 0, 1)[..., None]
     neon = np.array([0.93, 0.42, 0.58]) * (1 - mix) + np.array([0.22, 0.84, 0.86]) * mix
-    lights = np.log1p(r.count)
-    halo = lights + 1.2 * ndi.gaussian_filter(lights, 1.5) + ndi.gaussian_filter(lights, 5) + 0.8 * ndi.gaussian_filter(lights, 14)
-    g = (1 - np.exp(-2.0 * halo))[..., None]
+    g = electric_glow()[..., None]
     white = 0.6 * np.clip(3.0 * g - 2.4, 0, 1)  # white only at the busiest junctions
     return np.clip(1 - (1 - 0.8 * land) * (1 - np.clip(1.25 * neon * g + white, 0, 1)), 0, 1)
 
@@ -222,10 +227,15 @@ def save(img, name):
     r.log(f"saved {name} {img.size}")
 
 
-electric = slab(THEMES["electric"])
-save(poster(THEMES["electric"], *electric), "poster.jpg")
-save(square(THEMES["electric"], *electric), "square.jpg")
-save(square(THEMES["dusk"], *slab(THEMES["dusk"])), "square_alt.jpg")
+def main():
+    electric = slab(THEMES["electric"])
+    save(poster(THEMES["electric"], *electric), "poster.jpg")
+    save(square(THEMES["electric"], *electric), "square.jpg")
+    save(square(THEMES["dusk"], *slab(THEMES["dusk"])), "square_alt.jpg")
 
-for line, _ in FACTS:
-    print(" ", line)
+    for line, _ in FACTS:
+        print(" ", line)
+
+
+if __name__ == "__main__":
+    main()

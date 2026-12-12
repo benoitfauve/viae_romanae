@@ -6,5 +6,6 @@ out/*
 !out/square.jpg
 !out/square_alt.jpg
 !out/vintage_atlas.jpg
+!out/poster_hdr.avif
 *.png
 .DS_Store

@@ -27,6 +27,14 @@ uv run python render.py out/render   # five early versions of the slab
 
 The first run downloads the Itiner-e export (58 MB, saved as `data/itinere-YYYYMMDD.ndjson`) and 99 elevation tiles. Delete the `.ndjson` to fetch a newer export.
 
+## HDR poster
+
+[`out/poster_hdr.avif`](out/poster_hdr.avif): the same poster, with the roads glowing brighter than white on an HDR display (Chrome, Safari, Photos or Preview on a Mac with an XDR or HDR screen). It is a gain-map AVIF: its base image is the normal poster, so other screens show exactly that. Only the roads and their halo get brighter, up to 4 x SDR white (about 800 nits at the busiest junctions); land, background and text are unchanged.
+
+```bash
+uv run python poster_hdr.py out      # needs avifgainmaputil (libavif); BOOST as a second argument, default 4
+```
+
 ## Vintage atlas
 
 The same roads in the style of a mid-century printed atlas: stepped colours by height, dotted slopes, red main roads, brown secondary ones, dashed hypothetical ones, and Latin names ([`out/vintage_atlas.jpg`](out/vintage_atlas.jpg), 3000 px).
