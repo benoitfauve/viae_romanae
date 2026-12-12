@@ -29,6 +29,16 @@ The first run downloads the Itiner-e export (58 MB, saved as `data/itinere-YYYYM
 
 ## HDR poster
 
+<table>
+<tr><th width="50%">Normal (<code>poster.jpg</code>)</th><th width="50%">HDR (<code>poster_hdr.avif</code>)</th></tr>
+<tr>
+<td width="50%" valign="top"><img src="out/poster.jpg" width="100%" alt="The normal poster"></td>
+<td width="50%" valign="top"><img src="out/poster_hdr.avif" width="100%" alt="The HDR poster: on an HDR screen the roads glow brighter than white"></td>
+</tr>
+</table>
+
+On a screen without HDR the two look the same. [Open the HDR poster on its own](https://raw.githubusercontent.com/benoitfauve/viae_romanae/main/out/poster_hdr.avif) to see it full size (GitHub's file page does not preview AVIF).
+
 [`out/poster_hdr.avif`](out/poster_hdr.avif): the same poster, with the roads glowing brighter than white on an HDR display (Chrome, Safari, Photos or Preview on a Mac with an XDR or HDR screen). It is a gain-map AVIF: its base image is the normal poster, so other screens show exactly that. Only the roads and their halo get brighter, up to 4 x SDR white (about 800 nits at the busiest junctions); land, background and text are unchanged.
 
 ```bash
